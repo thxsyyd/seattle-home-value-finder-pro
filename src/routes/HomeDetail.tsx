@@ -1,5 +1,5 @@
 import { useEffect } from 'react'
-import { useLocation, useNavigate, useOutletContext, useParams } from 'react-router'
+import { useLocation, useNavigate, useOutlet, useOutletContext, useParams } from 'react-router'
 import { MortgageCalc } from '../components/MortgageCalc'
 import { RangeBar } from '../components/RangeBar'
 import { SearchLink } from '../components/SearchLink'
@@ -20,7 +20,10 @@ export function HomeDetail() {
   const t = useT()
   const navigate = useNavigate()
   const { state, search } = useLocation()
-  const { index, priceOf } = useOutletContext<ExploreContext>()
+  const ctx = useOutletContext<ExploreContext>()
+  const { index, priceOf } = ctx
+  // A drill-down (/home/:id/roi) takes over the panel and keeps the map mounted behind it.
+  const child = useOutlet(ctx)
   const home = useHome(id, index)
   const similar = useSimilar(home.data, index)
   const hovered = useHovered()
@@ -46,6 +49,8 @@ export function HomeDetail() {
     document.addEventListener('keydown', onKey)
     return () => document.removeEventListener('keydown', onKey)
   }, [from, navigate, search])
+
+  if (child) return child
 
   const verdict = (() => {
     if (!h || !band) return ''
@@ -112,6 +117,7 @@ export function HomeDetail() {
               <MortgageCalc price={priceOf(h) === h.price ? h.price * factorFor(h, 'metro', pi).factor : priceOf(h)} ratePct={pi.mortgageRate.pct} />
             </details>
           )}
+          <p><SearchLink to={`/home/${h.key}/roi`} className="backlink">{t('roi.open')}</SearchLink></p>
 
           <h2 className="grp">{t('home.g.other')}</h2>
           <dl>

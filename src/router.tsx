@@ -16,7 +16,11 @@ export const router = createBrowserRouter(
           children: [
             { index: true, element: <ListPanel /> },
             { path: 'zip/:zip', lazy: async () => ({ Component: (await import('./routes/ZipDetail')).ZipDetail }) },
-            { path: 'home/:id', lazy: async () => ({ Component: (await import('./routes/HomeDetail')).HomeDetail }) },
+            {
+              path: 'home/:id',
+              lazy: async () => ({ Component: (await import('./routes/HomeDetail')).HomeDetail }),
+              children: [{ path: 'roi', lazy: async () => ({ Component: (await import('./routes/HomeRoi')).HomeRoi }) }],
+            },
           ],
         },
         { path: '/compare', lazy: async () => ({ Component: (await import('./routes/Compare')).CompareIndex }) },
