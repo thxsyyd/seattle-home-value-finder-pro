@@ -2,18 +2,7 @@ import { useState } from 'react'
 import { useT } from '../i18n'
 import { breakdown, DEFAULT_LOAN } from '../lib/finance'
 import { money } from '../lib/format'
-
-function Field({ label, value, onChange, step = 1, suffix }: { label: string; value: number; onChange: (n: number) => void; step?: number; suffix?: string }) {
-  return (
-    <label className="field">
-      <span>{label}</span>
-      <span className="field-input">
-        <input type="number" inputMode="decimal" step={step} min={0} value={Number.isFinite(value) ? value : ''} onChange={(e) => onChange(e.target.value === '' ? NaN : Number(e.target.value))} />
-        {suffix && <span aria-hidden="true">{suffix}</span>}
-      </span>
-    </label>
-  )
-}
+import { NumberField as Field } from './NumberField'
 
 /** Monthly-cost estimate. All inputs are editable; defaults are generic planning numbers, not quotes. */
 export function MortgageCalc({ price: initialPrice, ratePct, priceEditable = true }: { price: number; ratePct: number; priceEditable?: boolean }) {
